@@ -10,9 +10,9 @@
       });
       if (!its.length) return '';
       return '<section class="mcat" id="' + c.id + '"><h2>' + (A.lang() === 'ar' ? c.ar : c.en) + '</h2>' +
-        '<div class="grid">' + its.map(function (i) { return A.card(i, view); }).join('') + '</div></section>';
+        '<div class="grid">' + its.map(function (i, k) { return A.card(i, view, k); }).join('') + '</div></section>';
     }).join('') || '<p class="emptyb">' + A.tr('empty') + '</p>';
-    spy();
+    spy(); A.reveal();
   }
   var secs = [];
   function spy() {

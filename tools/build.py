@@ -81,7 +81,7 @@ INDEX = '''
 
 <section class="blk" id="menu">
   <div class="wrap">
-    <div class="sh"><div><div class="k" data-t="menu_k"></div><h2 class="t2" data-t="menu_t"></h2></div><a class="more" href="menu.html" data-t="see_menu"></a></div>
+    <div class="sh" data-r><div><div class="k" data-t="menu_k"></div><h2 class="t2" data-t="menu_t"></h2></div><a class="more" href="menu.html" data-t="see_menu"></a></div>
     <div class="best" id="sig"></div>
   </div>
 </section>
@@ -98,7 +98,7 @@ INDEX = '''
 
 <section class="blk tight" id="visit">
   <div class="wrap">
-    <div class="visit">
+    <div class="visit" data-r>
       <div class="pl"><div><h2 class="t2" data-t="band"></h2><p data-t="info"></p></div><a class="btn btn-wa" href="#" data-wa="wa_o" data-where="visit_cta" data-i="wa"><span data-t="order_now"></span></a></div>
       <div class="side">
         <a class="vbtn" href="#" data-map><i data-i="pin"></i><span><span data-t="directions"></span><small data-t="eyebrow"></small></span></a>

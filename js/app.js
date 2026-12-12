@@ -34,7 +34,7 @@
   function total() { var t = 0; for (var k in cart) { var it = byId(k); if (it && it.price != null) t += it.price * cart[k]; } return t; }
   function totalText() { return unpriced() ? (total() ? money(total()) + ' + ' : '') + tr('ask_price') : money(total()); }
   function unpriced() { for (var k in cart) { var it = byId(k); if (it && it.price == null) return true; } return false; }
-  function add(id) { setQty(id, qty(id) + 1); var it = byId(id); toast(tr('added') + ' · ' + (it ? nm(it) : '')); track('add_to_order', { item: id }); }
+  function add(id) { setQty(id, qty(id) + 1); document.querySelectorAll('[data-count]').forEach(function (b) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }); var it = byId(id); toast(tr('added') + ' · ' + (it ? nm(it) : '')); track('add_to_order', { item: id }); }
 
   var tt;
   function toast(m) {
@@ -58,8 +58,8 @@
     return '';
   }
   function priceH(it) { return it.price == null ? '<span class="price ask">' + tr('ask_price') + '</span>' : '<span class="price"><small>USD</small>' + money(it.price).slice(1) + '</span>'; }
-  function card(it, view) {
-    return '<article class="card c-' + it.cat + '" data-it="' + it.id + '"><span class="num">' + it.n + '</span><h3>' + nm(it) + '</h3><p>' + ds(it) + '</p>' +
+  function card(it, view, k) {
+    return '<article class="card c-' + it.cat + '" data-it="' + it.id + '" data-r style="--d:' + ((k || 0) * 0.09).toFixed(2) + 's"><span class="num">' + it.n + '</span><h3>' + nm(it) + '</h3><p>' + ds(it) + '</p>' +
       '<div class="ft">' + priceH(it) + (view ? '' : '<span class="ctl" data-ctl="' + it.id + '">' + ctrl(it) + '</span>') + '</div></article>';
   }
   function row(it, view) { return card(it, view); }
